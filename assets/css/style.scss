@@ -1,59 +1,119 @@
 ---
 ---
-@import "{{ site.theme }}";
+/* Brutalisme calme : fond blanc cassé, bordures noires fines, petite ombre dure, une seule touche de rose. */
+
+:root {
+  --bg: #f5f5f2;
+  --fg: #111;
+  --mu: #4a4a4a;
+  --card: #fff;
+  --line: #d6d6d0;
+  --ac: #ff5fa2;
+  --font: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
 
-section h2 { margin-top: 40px; }
-section h2:first-child { margin-top: 0; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.6 var(--font);
+}
+
+.wrapper {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(18px, 5vw, 56px);
+}
+
+/* Navigation */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  align-items: baseline;
+  margin-bottom: clamp(36px, 8vw, 80px);
+}
+nav a { color: var(--mu); text-decoration: none; font-size: 15px; }
+nav a:hover { color: var(--fg); }
+nav .brand { color: var(--fg); font-weight: 700; margin-right: auto; }
+
+/* Titres */
+h1, h2, h3 { line-height: 1.1; letter-spacing: -.03em; }
+h1 { font-size: clamp(38px, 9vw, 72px); margin: 0 0 20px; }
+h2 { font-size: 24px; margin: 56px 0 18px; }
+h3 { font-size: 19px; margin: 0 0 6px; }
+
+.lead { font-size: clamp(17px, 2.4vw, 20px); max-width: 56ch; margin: 0 0 26px; }
+
+/* Liens */
+a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+a:hover { background: var(--ac); }
+a:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+
+/* Bouton */
+.btn {
+  display: inline-block;
+  background: var(--ac);
+  color: var(--fg);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 11px 20px;
+  border: 2px solid var(--fg);
+  box-shadow: 4px 4px 0 var(--fg);
+}
+.btn:hover { background: var(--ac); translate: -1px -1px; box-shadow: 5px 5px 0 var(--fg); }
 
 /* Cartes de projets */
 .projet-card {
-  border: 1px solid #e5e5e5;
-  border-radius: 5px;
-  padding: 15px 20px;
-  margin: 0 0 20px;
-  transition: transform .2s ease, box-shadow .2s ease;
+  background: var(--card);
+  border: 2px solid var(--fg);
+  box-shadow: 4px 4px 0 var(--fg);
+  padding: 20px 22px;
+  margin: 0 4px 22px 0;
 }
-.projet-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, .08);
-}
-.projet-card h3 { margin-bottom: 8px; }
-.projet-card p { margin-bottom: 10px; }
+.projet-card:hover { translate: -1px -1px; box-shadow: 5px 5px 0 var(--fg); }
+.projet-card h3 a { text-decoration: none; }
+.projet-card p { margin: 0 0 10px; color: var(--mu); }
 
 .tags span {
   display: inline-block;
-  background: #f4f4f4;
-  border: 1px solid #e0e0e0;
-  border-radius: 3px;
-  padding: 1px 8px;
-  margin: 0 6px 6px 0;
-  font-size: 12px;
+  border: 1.5px solid var(--fg);
+  padding: 1px 9px;
+  margin: 0 6px 4px 0;
+  font-size: 13px;
+  color: var(--fg);
 }
 
 /* Université */
-.universite { padding-left: 18px; }
-.universite li { margin-bottom: 14px; }
+.universite { list-style: none; padding: 0; margin: 0; }
+.universite li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.universite em { color: var(--mu); font-style: normal; }
 
 /* Compétences */
-.competence { border-bottom: 1px solid #e5e5e5; margin-bottom: 14px; }
-.competence h3 { margin-bottom: 6px; }
+.competence { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.competence h3 { margin-bottom: 4px; }
+.competence p { margin: 0 0 6px; color: var(--mu); }
 
-/* Apparition au défilement (uniquement si JavaScript actif) */
-.js .reveal {
-  opacity: 0;
-  translate: 0 16px;
-  transition: opacity .6s ease, translate .6s ease, transform .2s ease, box-shadow .2s ease;
-}
-.js .reveal.visible {
-  opacity: 1;
-  translate: 0 0;
-}
+/* Contenu des fiches projet */
+img { max-width: 100%; height: auto; border: 2px solid var(--fg); }
+pre, code { font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: 15px; }
+pre { background: var(--card); border: 2px solid var(--fg); padding: 12px 16px; overflow-x: auto; }
 
-/* Respecte le réglage « réduire les animations » du système */
+/* Pied de page */
+footer { margin-top: 72px; padding-top: 16px; border-top: 2px solid var(--fg); color: var(--mu); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .projet-card { transition: translate .15s ease, box-shadow .15s ease; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { animation: none !important; transition: none !important; }
-  .js .reveal { opacity: 1; translate: none; }
 }
