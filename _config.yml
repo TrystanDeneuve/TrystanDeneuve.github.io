@@ -2,15 +2,3 @@ theme: jekyll-theme-minimal
 title: Trystan Deneuve
 description: Étudiant en BUT Informatique, développement d'applications
 lang: fr-FR
-
-collections:
-  projets:
-    output: true
-    permalink: /projets/:name/
-
-defaults:
-  - scope:
-      path: ""
-      type: projets
-    values:
-      layout: projet
