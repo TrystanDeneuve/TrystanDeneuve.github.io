@@ -1,0 +1,20 @@
+# Libellés officiels du BUT Informatique.
+# Pour afficher ton niveau, ajoute une ligne "niveau" (ex. niveau: "niveau 2 acquis").
+- id: C1
+  nom: Réaliser
+  description: Concevoir, coder, tester et intégrer une solution pour un client.
+- id: C2
+  nom: Optimiser
+  description: Rendre une application plus efficace selon des critères comme le temps d'exécution, la précision ou les ressources.
+- id: C3
+  nom: Administrer
+  description: Installer, configurer, mettre à disposition et maintenir des infrastructures, des services et des réseaux.
+- id: C4
+  nom: Gérer
+  description: Concevoir, gérer, administrer et exploiter les données d'une organisation.
+- id: C5
+  nom: Conduire
+  description: Répondre aux besoins des utilisateurs, organiser et piloter un projet, avec des méthodes classiques ou agiles.
+- id: C6
+  nom: Collaborer
+  description: Acquérir et exploiter les aptitudes pour travailler en équipe informatique.

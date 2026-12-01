@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<p><a href="{{ '/#projets' | relative_url }}">← Tous les projets</a></p>
+<h1>{{ page.title }}</h1>
+<p>{{ page.resume }}</p>
+<p><strong>Technos :</strong> {{ page.tags | join: ", " }}</p>
+{% if page.competences %}<p><strong>Compétences :</strong> {{ page.competences | join: ", " }}</p>{% endif %}
+<p>
+{% if page.demo %}<a href="{{ page.demo }}">Voir la démo</a>{% endif %}
+{% if page.demo and page.depot %} · {% endif %}
+{% if page.depot %}<a href="{{ page.depot }}">Voir le code</a>{% endif %}
+</p>
+{% if page.image %}<img src="{{ page.image | relative_url }}" alt="Capture d'écran du projet {{ page.title }}">{% endif %}
+
+{{ content }}

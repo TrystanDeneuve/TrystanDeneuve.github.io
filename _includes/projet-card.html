@@ -1,0 +1,5 @@
+<article class="projet-card reveal">
+<h3><a href="{{ include.projet.url | relative_url }}">{{ include.projet.title }}</a></h3>
+<p>{{ include.projet.resume }}</p>
+<p class="tags">{% for t in include.projet.tags %}<span>{{ t }}</span>{% endfor %}</p>
+</article>

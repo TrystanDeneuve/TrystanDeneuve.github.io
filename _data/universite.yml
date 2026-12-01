@@ -1,0 +1,9 @@
+# Une entrée par SAÉ, TP ou stage. Copie un bloc pour en ajouter.
+- nom: "[Nom de la SAÉ]"
+  periode: BUT2
+  technos: "[technos]"
+  description: "[Ce que tu as fait, en une ou deux phrases.]"
+- nom: "[Nom du TP ou du stage]"
+  periode: BUT2
+  technos: "[technos]"
+  description: "[Ce que tu as fait.]"
