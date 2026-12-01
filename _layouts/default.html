@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'fr-FR' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% seo %}
+    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+    {% include head-custom.html %}
+  </head>
+  <body>
+    <div class="wrapper">
+      <header>
+        <h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
+        <p>{{ site.description }}</p>
+        <p>
+          <a href="{{ '/#apropos' | relative_url }}">À propos</a><br>
+          <a href="{{ '/#projets' | relative_url }}">Projets</a><br>
+          <a href="{{ '/#universite' | relative_url }}">À l'université</a><br>
+          <a href="{{ '/#competences' | relative_url }}">Compétences</a><br>
+          <a href="{{ '/#contact' | relative_url }}">Contact</a>
+        </p>
+      </header>
+      <section>
+        {{ content }}
+      </section>
+      <footer>
+        <p><small>© {{ site.time | date: "%Y" }} {{ site.title }}</small></p>
+      </footer>
+    </div>
+    <script src="{{ '/assets/js/scale.fix.js' | relative_url }}"></script>
+  </body>
+</html>
