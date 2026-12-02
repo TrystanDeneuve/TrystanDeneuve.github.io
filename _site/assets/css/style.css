@@ -31,14 +31,15 @@ h3 { font-size: 19px; margin: 0 0 6px; }
 .lead { font-size: clamp(17px, 2.4vw, 20px); max-width: 56ch; margin: 0 0 26px; }
 
 /* Liens */
-a { color: var(--fg); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+/* Liens */
+a { color: var(--fg); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-skip-ink: none; /* ← nouvelle ligne */ padding: .12em .3em; margin: -.12em -.3em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 a:hover { background: var(--ac); }
 
 a:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 
 /* Bouton */
-.btn { display: inline-block; background: var(--ac); color: var(--fg); font-weight: 700; text-decoration: none; padding: 11px 20px; border: 2px solid var(--fg); box-shadow: 4px 4px 0 var(--fg); }
+.btn { display: inline-block; background: var(--ac); color: var(--fg); font-weight: 700; text-decoration: none; padding: 11px 20px; border: 2px solid var(--fg); box-shadow: 4px 4px 0 var(--fg); margin: 0; }
 
 .btn:hover { background: var(--ac); translate: -1px -1px; box-shadow: 5px 5px 0 var(--fg); }
 

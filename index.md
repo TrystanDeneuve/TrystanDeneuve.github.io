@@ -1,5 +1,6 @@
 ---
 layout: default
+title: Portfolio
 ---
 
 ## À propos {#apropos}
@@ -35,7 +36,7 @@ Les 6 compétences du BUT Informatique, avec les projets qui les prouvent. [Voir
 
 ## Contact {#contact}
 
-- **E-mail :** [ton-email@exemple.fr](mailto:ton-email@exemple.fr)
+- **E-mail :** [trystan.deneuve@outlook.com](trystan.deneuve@outlook.com)
 - **GitHub :** [github.com/TrystanDeneuve](https://github.com/TrystanDeneuve)
-- **LinkedIn :** [ton profil LinkedIn](https://www.linkedin.com/in/ton-profil)
+- **LinkedIn :** [trystan-deneuve](https://www.linkedin.com/in/trystan-deneuve-a8aa70257/)
 <!-- - **CV :** [Télécharger le CV (PDF)](/assets/cv/CV_Trystan_Deneuve.pdf) -->

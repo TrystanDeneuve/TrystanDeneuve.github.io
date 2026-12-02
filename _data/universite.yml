@@ -1,9 +1,13 @@
 # Une entrée par SAÉ, TP ou stage. Copie un bloc pour en ajouter.
-- nom: "[Nom de la SAÉ]"
-  periode: BUT2
-  technos: "[technos]"
+- nom: "Latice"
+  periode: BUT1
+  technos: "Java & JavaFX"
+  description: "Jeu de plateau en Java & JavaFX en équipe de 4. Développement de la vue IHM à l'aide de JavaFX"
+- nom: "Motus"
+  periode: BUT1
+  technos: "Python"
   description: "[Ce que tu as fait, en une ou deux phrases.]"
-- nom: "[Nom du TP ou du stage]"
+- nom: "SAÉ Placement"
   periode: BUT2
-  technos: "[technos]"
-  description: "[Ce que tu as fait.]"
+  technos: "Java, JavaScript, TypeScript, "
+  description: "Application de placement des éleves lors des évaluation, dans une équipe de 5. Développement du backend et de la logique de placement ainsi que gestion du projet "

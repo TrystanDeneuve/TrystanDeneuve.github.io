@@ -6,7 +6,7 @@ permalink: /mentions/
 
 # Mentions légales
 
-**Éditeur du site :** Trystan Deneuve, [adresse e-mail de contact]
+**Éditeur du site :** Trystan Deneuve, trystan.deneuve@outlook.com
 
 **Hébergeur :** GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (GitHub Pages). À vérifier sur le site de GitHub avant publication.
 

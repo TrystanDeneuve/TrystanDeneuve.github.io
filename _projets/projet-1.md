@@ -1,5 +1,5 @@
 ---
-title: Nom du projet 1
+title: Latice
 resume: Une phrase qui dit ce que fait le projet.
 ordre: 1
 tags: [Java, MySQL, Docker]
