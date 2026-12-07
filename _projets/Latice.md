@@ -3,9 +3,9 @@ title: Latice
 resume: "Adaptation numérique du jeu de plateau stratégique Latice, développée en Java et JavaFX au sein d'une équipe de 4."
 ordre: 1
 tags: [Java, JavaFX, Maven, JUnit]
-competences: [C1, C6]
+competences: [C1, C2, C6]
 # demo: https://...
-depot: https://github.com/TrystanDeneuve/projet1
+depot: https://github.com/Thomas-GD/latice
 # image: /assets/img/projet-1/capture.png
 ---
 

@@ -3,7 +3,7 @@ title: SAOE — Système d’Affectation Optimisée des Étudiant(e)s
 resume: Application web de modélisation de salles d’examen et de génération automatique de plans de placement optimisés.
 ordre: 2
 tags: [Java, JavaScript, TimeScript, Timefold, React]
-competences: [C1, C6]
+competences: [C1, C2, C5, C6]
 # demo: https://...
 depot: https://github.com/SticksOnTheBeach/SAOE
 # image: /assets/img/projet-1/capture.png
