@@ -1,11 +1,11 @@
 <div class="competences">
 {% for c in site.data.competences %}
 {% assign lies = site.projets | where_exp: "p", "p.competences contains c.id" %}
-<div class="competence reveal">
+<div class="competence{% if lies.size == 0 %} vide{% endif %}">
 <h3>{{ c.id }} · {{ c.nom }}</h3>
 {% if include.detail %}<p>{{ c.description }}</p>{% endif %}
 {% if c.niveau %}<p><small>{{ c.niveau }}</small></p>{% endif %}
-{% if lies.size > 0 %}<p>Projets : {% for p in lies %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>{% else %}<p><small>Aucun projet associé pour l'instant.</small></p>{% endif %}
+{% if lies.size > 0 %}<p>Projets : {% for p in lies %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>{% elsif include.detail %}<p><small>Aucun projet associé pour l'instant.</small></p>{% endif %}
 </div>
 {% endfor %}
 </div>

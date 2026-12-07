@@ -5,9 +5,9 @@ title: Portfolio
 
 ## À propos {#apropos}
 
-Étudiant en BUT Informatique (parcours développement d'applications), je m'intéresse au développement web et aux infrastructures réseau.
+En 2ᵉ année de BUT Informatique, je me spécialise dans le développement d'applications tout en cultivant un fort intérêt pour les infrastructures réseau et l'environnement serveur. J'aime comprendre comment le code interagit avec le système sur lequel il tourne, que ce soit pour concevoir une interface utilisateur ou développer la logique métier d'un projet en équipe.
 
-**Je recherche :** [alternance / stage, à préciser]
+**Je recherche :** Stage
 
 [Voir mes projets](#projets) · [Me contacter](#contact)
 

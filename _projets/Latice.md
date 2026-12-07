@@ -1,8 +1,8 @@
 ---
 title: Latice
-resume: Une phrase qui dit ce que fait le projet.
+resume: "Jeu de plateau en Java & JavaFX en équipe de 4."
 ordre: 1
-tags: [Java, MySQL, Docker]
+tags: [Java, JavaFX]
 competences: [C1, C6]
 # demo: https://...
 depot: https://github.com/TrystanDeneuve/projet1
