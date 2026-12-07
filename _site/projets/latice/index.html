@@ -14,12 +14,12 @@
 <meta property="og:url" content="http://localhost:4000/projets/latice/" />
 <meta property="og:site_name" content="Trystan Deneuve" />
 <meta property="og:type" content="article" />
-<meta property="article:published_time" content="2026-12-07T14:23:36+01:00" />
-<meta property="article:modified_time" content="2026-12-07T14:23:36+01:00" />
+<meta property="article:published_time" content="2026-12-07T14:50:25+01:00" />
+<meta property="article:modified_time" content="2026-12-07T14:50:25+01:00" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Latice" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-07T14:23:36+01:00","datePublished":"2026-12-07T14:23:36+01:00","description":"Contexte","headline":"Latice","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/projets/latice/"},"url":"http://localhost:4000/projets/latice/"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-07T14:50:25+01:00","datePublished":"2026-12-07T14:50:25+01:00","description":"Contexte","headline":"Latice","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/projets/latice/"},"url":"http://localhost:4000/projets/latice/"}</script>
 <!-- End Jekyll SEO tag -->
 
     <link rel="stylesheet" href="/assets/css/style.css?v=69cd98ddc6eb10c15ff821dede2b882fd34f8294">
@@ -44,8 +44,8 @@
       <main>
         <p><a href="/#projets">← Tous les projets</a></p>
 <h1>Latice</h1>
-<p>Jeu de plateau en Java & JavaFX en équipe de 4.</p>
-<p><strong>Technos :</strong> Java, JavaFX</p>
+<p>Adaptation numérique du jeu de plateau stratégique Latice, développée en Java et JavaFX au sein d'une équipe de 4.</p>
+<p><strong>Technos :</strong> Java, JavaFX, Maven, JUnit</p>
 <p><strong>Compétences :</strong> C1, C6</p>
 <p>
 
@@ -56,15 +56,19 @@
 
 <h2 id="contexte">Contexte</h2>
 
-<p>SAÉ ou projet perso, durée, taille de l’équipe.</p>
+<p>SAÉ réalisée en équipe de 4 dans le cadre de la première année de BUT Informatique à l’IUT du Limousin. L’objectif était de concevoir et développer une version jouable du jeu de société Latice, en partant de la modélisation UML (diagramme de classes) jusqu’à la réalisation d’une interface graphique interactive complète, d’abord validée en mode console puis portée sous JavaFX.</p>
 
 <h2 id="ma-contribution">Ma contribution</h2>
 
-<p>Ce que tu as fait précisément.</p>
+<p><strong>Conception et développement de l’interface graphique (JavaFX) :</strong> Réalisation de l’application visuelle (LaticeJavaFXApplication, View) incluant l’affichage dynamique du plateau de jeu, des cases spéciales (Soleil, Lune, Mer), des chevalets de tuiles des joueurs et des interactions graphiques.</p>
+
+<p><strong>Navigation et ergonomie :</strong> Création d’une scène dédiée à l’affichage des règles du jeu (RulesScene) et intégration des ressources visuelles (tuiles par formes et couleurs, arrière-plans).</p>
+
+<p><strong>Architecture et travail collaboratif :</strong> Respect de la séparation entre la logique métier (Model / Referee) et l’affichage (View) pour permettre un développement parallèle fluide au sein de l’équipe de 4.</p>
 
 <h2 id="difficultés-et-solutions">Difficultés et solutions</h2>
 
-<p>Un problème rencontré et comment tu l’as réglé.</p>
+<p>Synchronisation entre le moteur de règles et l’interface JavaFX : La principale difficulté a été de relier les actions graphiques du joueur (sélection et pose d’une tuile sur la grille) aux validations de l’arbitre (Referee) sans mélanger la logique métier et le code d’affichage. Nous avons résolu ce problème en structurant strictement le code autour d’une architecture Modèle-Vue : la vue interroge le modèle pour vérifier la validité d’un coup, puis rafraîchit l’état visuel du plateau et des scores.</p>
 
 
       </main>
