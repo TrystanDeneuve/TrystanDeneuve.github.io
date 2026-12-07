@@ -135,10 +135,45 @@ main li { margin-bottom: .4em; }
 
 /* ---------- Compétences ---------- */
 .competences { display: block; }
-.competence { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.competence { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .competence h3 { font-size: 18px; margin: 0 0 4px; }
-.competence p { margin: 0 0 4px; color: var(--mu); font-size: 16px; }
+.competence p { margin: 0 0 6px; color: var(--mu); font-size: 16px; }
 .competence.vide h3 { color: var(--mu); }
+
+.competence-preuves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.badge-projet {
+  display: inline-block;
+  margin: 0; /* annule le margin négatif global des balises <a> */
+  padding: 2px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--fg);
+  background: var(--card);
+  border: 1.5px solid var(--fg);
+  box-shadow: 2px 2px 0 var(--fg);
+  transition: translate .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+a.badge-projet:hover {
+  background: var(--ac);
+  translate: -1px -1px;
+  box-shadow: 3px 3px 0 var(--fg);
+}
+
+.badge-projet.badge-univ {
+  font-weight: 400;
+  background: transparent;
+  border-style: dashed;
+  box-shadow: none;
+  color: var(--mu);
+}
 
 /* ---------- Contenu des fiches projet ---------- */
 img, video, iframe { max-width: 100%; height: auto; }

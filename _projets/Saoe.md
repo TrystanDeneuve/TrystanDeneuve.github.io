@@ -7,6 +7,7 @@ competences: [C1, C2, C5, C6]
 # demo: https://...
 depot: https://github.com/SticksOnTheBeach/SAOE
 # image: /assets/img/projet-1/capture.png
+court: "SAOE"
 ---
 
 ## Contexte

@@ -1,11 +1,35 @@
 <div class="competences">
 {% for c in site.data.competences %}
-{% assign lies = site.projets | where_exp: "p", "p.competences contains c.id" %}
-<div class="competence{% if lies.size == 0 %} vide{% endif %}">
-<h3>{{ c.id }} · {{ c.nom }}</h3>
-{% if include.detail %}<p>{{ c.description }}</p>{% endif %}
-{% if c.niveau %}<p><small>{{ c.niveau }}</small></p>{% endif %}
-{% if lies.size > 0 %}<p>Projets : {% for p in lies %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>{% elsif include.detail %}<p><small>Aucun projet associé pour l'instant.</small></p>{% endif %}
-</div>
+  {% assign projets_lies = site.projets | where_exp: "p", "p.competences contains c.id" %}
+  {% assign univ_lies = site.data.universite | where_exp: "u", "u.competences contains c.id" %}
+  
+  {% comment %} On compte uniquement les projets univ qui n'ont pas déjà une fiche projet {% endcomment %}
+  {% assign univ_uniques = "" | split: "" %}
+  {% for u in univ_lies %}
+    {% unless u.fiche %}
+      {% assign univ_uniques = univ_uniques | push: u %}
+    {% endunless %}
+  {% endfor %}
+
+  {% assign total_lies = projets_lies.size | plus: univ_uniques.size %}
+
+  <div class="competence{% if total_lies == 0 %} vide{% endif %}">
+    <h3>{{ c.id }} · {{ c.nom }}</h3>
+    {% if include.detail %}<p>{{ c.description }}</p>{% endif %}
+    {% if c.niveau %}<p><small>{{ c.niveau }}</small></p>{% endif %}
+
+    {% if total_lies > 0 %}
+      <div class="competence-preuves">
+        {% for p in projets_lies %}
+          <a class="badge-projet" href="{{ p.url | relative_url }}">{{ p.court | default: p.title }}</a>
+        {% endfor %}
+        {% for u in univ_uniques %}
+          <span class="badge-projet badge-univ">{{ u.nom }} <small>({{ u.periode }})</small></span>
+        {% endfor %}
+      </div>
+    {% elsif include.detail %}
+      <p><small>Aucun projet associé pour l'instant.</small></p>
+    {% endif %}
+  </div>
 {% endfor %}
 </div>

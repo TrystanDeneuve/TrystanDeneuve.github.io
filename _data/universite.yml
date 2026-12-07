@@ -1,13 +1,18 @@
 # Une entrée par SAÉ, TP ou stage. Copie un bloc pour en ajouter.
 - nom: "Latice"
   periode: BUT1
-  technos: "Java & JavaFX"
+  fiche: true
+  technos: "Java, JavaFX, Maven, JUnit"
+  competences: ["C1", "C2", "C6"]
   description: "Jeu de plateau en Java & JavaFX en équipe de 4. Développement de la vue IHM à l'aide de JavaFX"
-- nom: "Motus"
+- nom: "SUTOM"
   periode: BUT1
   technos: "Python"
-  description: "[Ce que tu as fait, en une ou deux phrases.]"
+  competences: ["C1", "C2"]
+  description: "Développement en binôme d'une version console du jeu Motus/SUTOM en Python, avec affichage coloré dans le terminal, gestion de trois niveaux de difficulté via un dictionnaire et sauvegarde persistante des scores."
 - nom: "SAOÉ "
   periode: BUT2
-  technos: "Java, JavaScript, TypeScript"
+  fiche: true
+  technos: "Java, JavaScript, TypeScript, TimeFold, React"
+  competences: ["C1", "C2", "C5", "C6"]
   description: "Application de placement des éleves lors des évaluation, dans une équipe de 5. Développement du backend et de la logique de placement ainsi que gestion du projet "
