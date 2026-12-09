@@ -10,7 +10,17 @@
   technos: "Python"
   competences: ["C1", "C2"]
   description: "Développement en binôme d'une version console du jeu Motus/SUTOM en Python, avec affichage coloré dans le terminal, gestion de trois niveaux de difficulté via un dictionnaire et sauvegarde persistante des scores."
-- nom: "SAOÉ "
+- nom: "Bibliothèque Bash"
+  periode: BUT1
+  technos: "Linux (Debian), VirtualBox, Bash"
+  competences: ["C3", "C6"]
+  description: "Installation et configuration en binôme d'une machine virtuelle Debian sous VirtualBox (partitionnement, environnement léger, gestion des groupes et droits utilisateurs), suivies du développement de scripts Bash d'automatisation pour gérer les emprunts et rappels d'une bibliothèque."
+- nom: "BDD Jeux Vidéo"
+  periode: BUT1
+  technos: "SQL, T-SQL, SQL Server (SSMS), SQLPad"
+  competences: ["C4", "C6"]
+  description: "Conception et alimentation en binôme d'une base de données relationnelle sous SQL Server à partir d'un jeu de données brut (CSV), suivies de requêtes d'analyse et de visualisations graphiques sous SQLPad."
+- nom: "SAOE"
   periode: BUT2
   fiche: true
   technos: "Java, JavaScript, TypeScript, TimeFold, React"
