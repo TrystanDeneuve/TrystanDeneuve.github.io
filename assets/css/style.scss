@@ -200,7 +200,7 @@ a.badge-projet:hover {
 .badge-projet.badge-univ {
   font-weight: 400;
   background: transparent;
-  border-style: dashed;
+  border: 1px solid var(--mu);
   box-shadow: none;
   color: var(--mu);
 }
