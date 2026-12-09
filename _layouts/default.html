@@ -8,23 +8,24 @@
     {% include head-custom.html %}
   </head>
   <body>
+    <nav class="topbar" aria-label="Navigation principale">
+      <div class="topbar-inner">
+        <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        <a href="{{ '/#projets' | relative_url }}">Projets</a>
+        <a href="{{ '/#universite' | relative_url }}">À l'université</a>
+        <a href="{{ '/#competences' | relative_url }}">Compétences</a>
+        <a href="{{ '/#contact' | relative_url }}">Contact</a>
+      </div>
+    </nav>
+
     <div class="wrapper">
-      <header class="site-header">
-        <nav aria-label="Navigation principale">
-          <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-          <a href="{{ '/#projets' | relative_url }}">Projets</a>
-          <a href="{{ '/#universite' | relative_url }}">À l'université</a>
-          <a href="{{ '/#competences' | relative_url }}">Compétences</a>
-          <a href="{{ '/#contact' | relative_url }}">Contact</a>
-        </nav>
-        {% if page.url == '/' %}
-        <div class="hero">
-          <h1>{{ site.title }}</h1>
-          <p class="lead">{{ site.description }}</p>
-          <a class="btn" href="#projets">Voir mes projets</a>
-        </div>
-        {% endif %}
+      {% if page.url == '/' %}
+      <header class="hero">
+        <h1>{{ site.title }}</h1>
+        <p class="lead">{{ site.description }}</p>
+        <a class="btn" href="#projets">Voir mes projets</a>
       </header>
+      {% endif %}
 
       <main>
         {{ content }}
