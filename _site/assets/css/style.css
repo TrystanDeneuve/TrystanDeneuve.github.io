@@ -100,7 +100,7 @@ main li { margin-bottom: .4em; }
 
 a.badge-projet:hover { background: var(--ac); translate: -1px -1px; box-shadow: 3px 3px 0 var(--fg); }
 
-.badge-projet.badge-univ { font-weight: 400; background: transparent; border: 1px solid var(--mu); box-shadow: none; color: var(--mu); }
+.badge-projet.badge-univ { font-weight: 400; background: transparent; border: 1px solid var(--mu); border-style: dashed; box-shadow: none; color: var(--mu); }
 
 /* ---------- Contenu des fiches projet ---------- */
 img, video, iframe { max-width: 100%; height: auto; }
