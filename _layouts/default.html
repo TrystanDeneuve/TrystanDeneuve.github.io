@@ -21,6 +21,7 @@
     <div class="wrapper">
       {% if page.url == '/' %}
       <header class="hero">
+        {% if site.statut %}<p class="status-badge"><span class="status-dot" aria-hidden="true"></span>{{ site.statut }}</p>{% endif %}
         <h1>{{ site.title }}</h1>
         <p class="lead">{{ site.description }}</p>
         <a class="btn" href="#projets">Voir mes projets</a>

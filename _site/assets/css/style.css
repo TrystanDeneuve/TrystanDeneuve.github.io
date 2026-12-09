@@ -32,6 +32,11 @@ h3 { font-size: 19px; margin: 0 0 6px; }
 
 .lead { font-size: clamp(17px, 2.4vw, 20px); max-width: 56ch; margin: 0 0 26px; }
 
+/* ---------- Badge de statut (haut de la page d'accueil) ---------- */
+.status-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 5px 12px; font-size: 14px; font-weight: 700; background: var(--card); border: 1.5px solid var(--fg); box-shadow: 3px 3px 0 var(--fg); }
+
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ac); border: 1px solid var(--fg); }
+
 /* ---------- Liens ---------- */
 a { color: var(--fg); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-skip-ink: none; /* espace autour du texte (pour le survol), compensé pour ne rien décaler */ padding: .12em .3em; margin: -.12em -.3em; -webkit-box-decoration-break: clone; box-decoration-break: clone; overflow-wrap: anywhere; }
 
@@ -91,7 +96,7 @@ main li { margin-bottom: .4em; }
 
 .competence-preuves { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 
-.badge-projet { display: inline-block; margin: 0; /* annule le margin négatif global des balises <a> */ padding: 2px 10px; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--fg); background: var(--card); border: 1.5px solid var(--fg); box-shadow: 2px 2px 0 var(--fg); transition: translate .15s ease, box-shadow .15s ease, background-color .15s ease; }
+.badge-projet { display: inline-block; margin: 0; /* annule le margin négatif global des balises <a> */ padding: 2px 10px; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--fg); background: var(--card); border: 1.5px solid var(--fg); box-shadow: 2px 2px 0 var(--fg); }
 
 a.badge-projet:hover { background: var(--ac); translate: -1px -1px; box-shadow: 3px 3px 0 var(--fg); }
 
@@ -118,8 +123,10 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 2px solid var(--fg); c
   .topbar a { font-size: 14px; }
   .topbar .brand { flex-basis: 100%; }
   h2 { margin-top: 44px; }
-  .projet-card { padding: 16px 18px; } }
+  .projet-card { padding: 16px 18px; }
+  .topbar a { padding: .5em .3em; margin: -.5em -.3em; } }
 /* ---------- Animations ---------- */
 @media (prefers-reduced-motion: no-preference) { .btn, .projet-card { transition: translate .15s ease, box-shadow .15s ease; }
-  a { transition: background-color .15s ease; } }
+  a { transition: background-color .15s ease; }
+  .badge-projet { transition: translate .15s ease, box-shadow .15s ease, background-color .15s ease; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
