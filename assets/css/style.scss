@@ -10,6 +10,7 @@
   --line: #d6d6d0;
   --ac: #ff5fa2;
   --font: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --w: 1120px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -28,9 +29,8 @@ body {
   font: 17px/1.6 var(--font);
   overflow-wrap: break-word;
 }
-
 .wrapper {
-  max-width: 760px;
+  max-width: var(--w);
   margin: 0 auto;
   padding: clamp(32px, 8vw, 72px) clamp(18px, 5vw, 56px) clamp(18px, 5vw, 56px);
 }
@@ -44,7 +44,7 @@ body {
   border-bottom: 2px solid var(--fg);
 }
 .topbar-inner {
-  max-width: 760px;
+  max-width: var(--w);
   margin: 0 auto;
   padding: 14px clamp(18px, 5vw, 56px);
   display: flex;
@@ -204,6 +204,35 @@ a.badge-projet:hover {
   border-style: dashed;
   box-shadow: none;
   color: var(--mu);
+}
+
+.carte {
+  background: var(--fg);
+  color: var(--bg);
+  border: 2px solid var(--fg);
+  box-shadow: 4px 4px 0 var(--ac);
+  padding: 16px;
+  margin: 0 4px 20px 0;
+}
+.carte svg { width: 100%; height: auto; display: block; }
+.carte .l { fill: none; stroke: var(--bg); stroke-width: 1.5; opacity: .35; transition: opacity .2s; }
+.carte .l.hl { stroke: var(--ac); stroke-width: 3; opacity: 1; }
+.carte rect { fill: #1f1f1f; stroke: var(--bg); stroke-width: 1.5; }
+.carte circle { fill: var(--fg); stroke: var(--ac); stroke-width: 2; }
+.carte .cn.hl circle { fill: var(--ac); }
+.carte text { fill: var(--bg); font: 500 14px var(--font); }
+.carte a { text-decoration: none; }
+.carte .pn { cursor: pointer; }
+.carte .pn:hover rect, .carte .pn:focus-within rect { stroke: var(--ac); }
+.carte .pn, .carte .cn { transition: opacity .2s; }
+.carte .dim { opacity: .15; }
+
+.preuves { list-style: none; padding: 0; margin: 0 0 10px; }
+.preuves li { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.legende { font-size: 14px; color: var(--mu); }
+
+@media (max-width: 640px) {
+  .carte { display: none; }
 }
 
 /* ---------- Contenu des fiches projet ---------- */
