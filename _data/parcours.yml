@@ -1,10 +1,11 @@
 - date: "2025 - Présent"
+  type: "formation"
   titre: "BUT Informatique"
   etablissement: "IUT du mimousin "
-  image: ""
+  image: "/assets/img/UnivLimousin.png"
 
 - date: "2022 - 2025"
+  type: "formation"
   titre: "Baccalauréat géneral"
   etablissement: "Lycée Paul Constans - Montluçon"
   image: "/assets/img/LycéePaulConstans.svg"
-  
