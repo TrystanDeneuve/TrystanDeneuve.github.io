@@ -7,26 +7,53 @@
     {% endif %}
 
     {% for etape in etapes %}
-      <div class="timeline-item {% if etape.type == 'stage' %}timeline-stage{% endif %}">
+      <div class="timeline-row">
         <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <div class="timeline-header">
+
+        <!-- Carte principale : Formation -->
+        <div class="timeline-col timeline-main">
+          <div class="timeline-content">
             <span class="timeline-date">{{ etape.date }}</span>
-            {% if etape.type == 'stage' %}
-              <span class="timeline-badge">Stage</span>
+            <h3>{{ etape.titre }}</h3>
+            <h4>{{ etape.etablissement }}</h4>
+            
+            {% if etape.image and etape.image != "" %}
+              <div class="timeline-img-wrapper">
+                <img src="{{ etape.image | relative_url }}" alt="{{ etape.etablissement }}" loading="lazy">
+              </div>
+            {% endif %}
+            
+            {% if etape.description %}
+              <p>{{ etape.description }}</p>
             {% endif %}
           </div>
-          <h3>{{ etape.titre }}</h3>
-          <h4>{{ etape.etablissement }}</h4>
-          
-          {% if etape.image and etape.image != "" %}
-            <div class="timeline-img-wrapper">
-              <img src="{{ etape.image | relative_url }}" alt="{{ etape.etablissement }}" loading="lazy">
-            </div>
-          {% endif %}
-          
-          <p>{{ etape.description }}</p>
         </div>
+
+        <!-- Carte secondaire (en face, reliée par pointillés) : Stage(s) -->
+        {% if etape.stages %}
+          <div class="timeline-col timeline-sub">
+            {% for stage in etape.stages %}
+              <div class="timeline-stage-card">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage</span>
+                  <span class="stage-date">{{ stage.date }}</span>
+                </div>
+                <h5>{{ stage.titre }}</h5>
+                <span class="stage-company">{{ stage.entreprise }}</span>
+
+                {% if stage.image and stage.image != "" %}
+                  <div class="stage-img-wrapper">
+                    <img src="{{ stage.image | relative_url }}" alt="{{ stage.entreprise }}" loading="lazy">
+                  </div>
+                {% endif %}
+
+                {% if stage.description %}
+                  <p>{{ stage.description }}</p>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
       </div>
     {% endfor %}
   </div>

@@ -3,9 +3,16 @@
   titre: "BUT Informatique"
   etablissement: "IUT du mimousin "
   image: "/assets/img/UnivLimousin.png"
+  stages:
+  - date: "Avril - Juin 2027"
+    titre: "Stage Développeur Web"
+    entreprise: "Appogix - Limoges"
+    image: "/assets/img/logo-entreprise.png"
+    description: "Création d'une application interne et développement d'API."
 
 - date: "2022 - 2025"
   type: "formation"
   titre: "Baccalauréat géneral"
   etablissement: "Lycée Paul Constans - Montluçon"
   image: "/assets/img/LycéePaulConstans.svg"
+ 

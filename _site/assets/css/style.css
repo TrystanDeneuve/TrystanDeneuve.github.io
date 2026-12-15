@@ -102,27 +102,32 @@ a.badge-projet:hover { background: var(--ac); translate: -1px -1px; box-shadow: 
 
 .badge-projet.badge-univ { font-weight: 400; background: transparent; border: 1px solid var(--mu); border-style: dashed; box-shadow: none; color: var(--mu); }
 
-/* --- Frise chronologique alternée (Gauche / Droite) --- */
-.timeline { position: relative; max-width: 900px; margin: 2.5rem auto; padding: 1rem 0; }
+/* --- Frise chronologique avec stages reliés en pointillés --- */
+.timeline { position: relative; max-width: 960px; margin: 2.5rem auto; padding: 1rem 0; }
 
 /* Ligne verticale centrale */
 .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background-color: var(--ac, #e83e8c); transform: translateX(-50%); }
 
-.timeline-item { position: relative; width: 50%; padding: 0 2.2rem 2.5rem 2.2rem; box-sizing: border-box; }
+.timeline-row { position: relative; display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2.8rem; width: 100%; }
 
-/* 1er élément, 3e, etc. -> à GAUCHE */
-.timeline-item:nth-child(odd) { left: 0; text-align: right; }
+/* Point central */
+.timeline-dot { position: absolute; left: 50%; top: 1.2rem; width: 16px; height: 16px; border-radius: 50%; background-color: var(--ac); border: 3px solid #ffffff; box-shadow: 0 0 0 2px var(--ac); transform: translateX(-50%); z-index: 2; }
 
-/* 2e élément, 4e, etc. -> à DROITE */
-.timeline-item:nth-child(even) { left: 50%; text-align: left; }
+.timeline-col { width: 50%; box-sizing: border-box; }
 
-/* Points sur la ligne centrale */
-.timeline-dot { position: absolute; top: 0.4rem; width: 16px; height: 16px; border-radius: 50%; background-color: var(--ac); border: 3px solid #ffffff; box-shadow: 0 0 0 2px var(--ac); z-index: 2; }
+/* Alternance : lignes impaires -> Formation à GAUCHE, Stage à DROITE */
+.timeline-row:nth-child(odd) .timeline-main { padding-right: 2.2rem; }
 
-.timeline-item:nth-child(odd) .timeline-dot { right: -8px; }
+.timeline-row:nth-child(odd) .timeline-sub { padding-left: 2.4rem; }
 
-.timeline-item:nth-child(even) .timeline-dot { left: -8px; }
+/* Alternance : lignes paires -> Formation à DROITE, Stage à GAUCHE */
+.timeline-row:nth-child(even) { flex-direction: row-reverse; }
 
+.timeline-row:nth-child(even) .timeline-main { padding-left: 2.2rem; }
+
+.timeline-row:nth-child(even) .timeline-sub { padding-right: 2.4rem; }
+
+/* Carte principale (Formation) */
 .timeline-content { background: #ffffff; padding: 1.25rem; border-radius: 8px; border: 1px solid #e9ecef; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04); text-align: left; }
 
 .timeline-date { display: inline-block; font-size: 0.85rem; font-weight: 700; color: var(--ac); margin-bottom: 0.3rem; }
@@ -131,15 +136,40 @@ a.badge-projet:hover { background: var(--ac); translate: -1px -1px; box-shadow: 
 
 .timeline-content h4 { margin: 0 0 0.8rem 0; font-size: 0.95rem; font-weight: normal; color: #666; }
 
-/* Affichage complet des logos sans rognage */
 .timeline-img-wrapper { margin: 0.8rem 0; padding: 0.6rem; background: #ffffff; border-radius: 6px; border: 1px solid #eee; display: flex; justify-content: center; align-items: center; }
 
-.timeline-img-wrapper img { max-width: 100%; max-height: 110px; width: auto; height: auto; object-fit: contain; display: block; border: none; }
+.timeline-img-wrapper img { max-width: 100%; max-height: 110px; width: auto; height: auto; object-fit: contain; display: block; border: none !important; box-shadow: none !important; }
 
-/* Adaptation mobile : repasse tout à droite sur petit écran */
-@media (max-width: 768px) { .timeline::before { left: 20px; }
-  .timeline-item { width: 100%; left: 0 !important; padding-left: 3rem; padding-right: 0.5rem; }
-  .timeline-item:nth-child(odd) .timeline-dot, .timeline-item:nth-child(even) .timeline-dot { left: 12px; right: auto; } }
+/* --- Carte Stage (plus compacte + liaison en pointillés) --- */
+.timeline-sub { position: relative; padding-top: 0.4rem; display: flex; flex-direction: column; gap: 1rem; }
+
+/* Trait horizontal en pointillés reliant le point central au stage */
+.timeline-sub::before { content: ''; position: absolute; top: 1.65rem; width: 2.4rem; border-top: 2px dashed var(--ac); opacity: 0.65; }
+
+.timeline-row:nth-child(odd) .timeline-sub::before { left: 0; }
+
+.timeline-row:nth-child(even) .timeline-sub::before { right: 0; }
+
+.timeline-stage-card { background: #fafafa; padding: 0.85rem 1rem; border-radius: 8px; border: 1.5px dashed #d5d8dc; font-size: 0.88rem; text-align: left; max-width: 88%; }
+
+.timeline-row:nth-child(even) .timeline-stage-card { margin-left: auto; }
+
+.stage-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; }
+
+.stage-badge { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.12rem 0.5rem; border-radius: 10px; background-color: var(--ac); color: #ffffff; }
+
+.stage-date { font-size: 0.78rem; font-weight: 600; color: #666; }
+
+.timeline-stage-card h5 { margin: 0 0 0.15rem 0; font-size: 0.98rem; font-weight: 700; }
+
+.stage-company { display: block; font-size: 0.82rem; color: #666; margin-bottom: 0.5rem; }
+
+.stage-img-wrapper { margin: 0.5rem 0; padding: 0.4rem; background: #ffffff; border-radius: 5px; border: 1px solid #eee; display: flex; justify-content: center; align-items: center; }
+
+.stage-img-wrapper img { max-width: 100%; max-height: 55px; /* Logo plus petit dans la carte stage */ width: auto; height: auto; object-fit: contain; display: block; border: none !important; box-shadow: none !important; }
+
+.timeline-stage-card p { margin: 0.4rem 0 0 0; font-size: 0.84rem; line-height: 1.4; }
+
 /* ---------- Contenu des fiches projet ---------- */
 img, video, iframe { max-width: 100%; height: auto; }
 
@@ -162,7 +192,17 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 2px solid var(--fg); c
   .topbar .brand { flex-basis: 100%; }
   h2 { margin-top: 44px; }
   .projet-card { padding: 16px 18px; }
-  .topbar a { padding: .5em .3em; margin: -.5em -.3em; } }
+  .timeline { padding-left: 10px; }
+  .timeline::before { left: 22px; transform: none; }
+  .timeline-row, .timeline-row:nth-child(even) { flex-direction: column; }
+  .timeline-dot { left: 23.5px; /* Centré sur la ligne de 3px située à 22px */ transform: translateX(-50%); }
+  .timeline-col { width: 100%; padding-left: 3.2rem !important; padding-right: 0.5rem !important; }
+  .timeline-sub { position: relative; margin-top: 0.8rem; padding-left: 4.4rem !important; }
+  /* Ligne verticale en pointillés qui descend de la formation vers le stage */
+  .timeline-sub::before { content: ''; display: block; position: absolute; left: 3.6rem; top: -0.8rem; bottom: auto !important; height: 2rem !important; width: 0; border-top: none; border-left: 2px dashed var(--ac); opacity: 0.7; }
+  /* Petit trait horizontal en pointillés qui rejoint la carte stage */
+  .timeline-stage-card { position: relative; max-width: 100%; margin-left: 0 !important; }
+  .timeline-stage-card::before { content: ''; position: absolute; left: -0.8rem; top: 1.2rem; width: 0.8rem; border-top: 2px dashed var(--ac); opacity: 0.7; } }
 /* ---------- Animations ---------- */
 @media (prefers-reduced-motion: no-preference) { .btn, .projet-card { transition: translate .15s ease, box-shadow .15s ease; }
   a { transition: background-color .15s ease; }
