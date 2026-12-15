@@ -1,6 +1,12 @@
 <section class="timeline-section">
   <div class="timeline">
-    {% for etape in site.data.parcours %}
+    {% if include.limite %}
+      {% assign etapes = site.data.parcours | slice: 0, include.limite %}
+    {% else %}
+      {% assign etapes = site.data.parcours %}
+    {% endif %}
+
+    {% for etape in etapes %}
       <div class="timeline-item">
         <div class="timeline-dot"></div>
         <div class="timeline-content">
@@ -8,7 +14,7 @@
           <h3>{{ etape.titre }}</h3>
           <h4>{{ etape.etablissement }}</h4>
           
-          {% if etape.image %}
+          {% if etape.image and etape.image != "" %}
             <div class="timeline-img-wrapper">
               <img src="{{ etape.image | relative_url }}" alt="{{ etape.etablissement }}" loading="lazy">
             </div>
@@ -19,4 +25,10 @@
       </div>
     {% endfor %}
   </div>
+
+  {% if include.limite and site.data.parcours.size > include.limite %}
+    <div style="text-align: center; margin-top: 1.5rem;">
+      <a href="{{ '/parcours/' | relative_url }}" class="btn-parcours">Voir tout mon parcours →</a>
+    </div>
+  {% endif %}
 </section>

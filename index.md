@@ -9,6 +9,10 @@ En 2ᵉ année de BUT Informatique, je me spécialise dans le développement d'a
 
 [Voir mes projets](#projets) · [Me contacter](#contact)
 
+## Parcours {#parcours}
+
+{% include parcours.html limite=3 %}
+
 ## Projets {#projets}
 
 {% assign projets = site.projets | sort: "ordre" %}
@@ -31,9 +35,6 @@ Projets et stages du BUT Informatique. Ils servent de preuves à mes compétence
 Les 6 compétences du BUT Informatique, avec les projets qui les prouvent. [Voir le détail](/competences/)
 
 {% include competences.html detail=false %}
-
-## Parcours {#parcours}
-{% include parcours.html %}
 
 ## Contact {#contact}
 
