@@ -32,6 +32,9 @@ Les 6 compétences du BUT Informatique, avec les projets qui les prouvent. [Voir
 
 {% include competences.html detail=false %}
 
+## Parcours {#parcours}
+{% include parcours.html %}
+
 ## Contact {#contact}
 
 - **E-mail :** [trystan.deneuve@outlook.com](mailto:trystan.deneuve@outlook.com)
