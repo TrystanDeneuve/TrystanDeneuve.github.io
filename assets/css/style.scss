@@ -206,7 +206,7 @@ a.badge-projet:hover {
   color: var(--mu);
 }
 
-/* --- Frise chronologique avec stages reliés en pointillés --- */
+/* --- Frise chronologique (Style Neobrutalism assorti au thème) --- */
 .timeline {
   position: relative;
   max-width: 960px;
@@ -222,7 +222,7 @@ a.badge-projet:hover {
   top: 0;
   bottom: 0;
   width: 3px;
-  background-color: var(--ac, #e83e8c);
+  background-color: #000000;
   transform: translateX(-50%);
 }
 
@@ -235,17 +235,17 @@ a.badge-projet:hover {
   width: 100%;
 }
 
-/* Point central */
+/* Point central carré/net avec bordure noire */
 .timeline-dot {
   position: absolute;
   left: 50%;
   top: 1.2rem;
   width: 16px;
   height: 16px;
-  border-radius: 50%;
-  background-color: var(--ac);
-  border: 3px solid #ffffff;
-  box-shadow: 0 0 0 2px var(--ac);
+  border-radius: 0; /* Angle droit assorti au thème */
+  background-color: var(--ac, #ff4d94);
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 #000000;
   transform: translateX(-50%);
   z-index: 2;
 }
@@ -255,7 +255,7 @@ a.badge-projet:hover {
   box-sizing: border-box;
 }
 
-/* Alternance : lignes impaires -> Formation à GAUCHE, Stage à DROITE */
+/* Alternance gauche / droite */
 .timeline-row:nth-child(odd) .timeline-main {
   padding-right: 2.2rem;
 }
@@ -263,7 +263,6 @@ a.badge-projet:hover {
   padding-left: 2.4rem;
 }
 
-/* Alternance : lignes paires -> Formation à DROITE, Stage à GAUCHE */
 .timeline-row:nth-child(even) {
   flex-direction: row-reverse;
 }
@@ -274,13 +273,13 @@ a.badge-projet:hover {
   padding-right: 2.4rem;
 }
 
-/* Carte principale (Formation) */
+/* Carte principale (Formation) : bordure noire + ombre dure décalée */
 .timeline-content {
   background: #ffffff;
   padding: 1.25rem;
-  border-radius: 8px;
-  border: 1px solid #e9ecef;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  border-radius: 0;
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
   text-align: left;
 }
 
@@ -288,28 +287,29 @@ a.badge-projet:hover {
   display: inline-block;
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--ac);
+  color: var(--ac, #ff4d94);
   margin-bottom: 0.3rem;
 }
 
 .timeline-content h3 {
   margin: 0 0 0.2rem 0;
   font-size: 1.15rem;
+  font-weight: 700;
 }
 
 .timeline-content h4 {
   margin: 0 0 0.8rem 0;
   font-size: 0.95rem;
   font-weight: normal;
-  color: #666;
+  color: #444;
 }
 
 .timeline-img-wrapper {
   margin: 0.8rem 0;
   padding: 0.6rem;
   background: #ffffff;
-  border-radius: 6px;
-  border: 1px solid #eee;
+  border-radius: 0;
+  border: 1.5px solid #000000;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -326,7 +326,7 @@ a.badge-projet:hover {
   box-shadow: none !important;
 }
 
-/* --- Carte Stage (plus compacte + liaison en pointillés) --- */
+/* --- Carte Stage (plus compacte + pointillés noirs) --- */
 .timeline-sub {
   position: relative;
   padding-top: 0.4rem;
@@ -335,14 +335,12 @@ a.badge-projet:hover {
   gap: 1rem;
 }
 
-/* Trait horizontal en pointillés reliant le point central au stage */
 .timeline-sub::before {
   content: '';
   position: absolute;
   top: 1.65rem;
   width: 2.4rem;
-  border-top: 2px dashed var(--ac);
-  opacity: 0.65;
+  border-top: 2px dashed #000000;
 }
 
 .timeline-row:nth-child(odd) .timeline-sub::before {
@@ -356,8 +354,9 @@ a.badge-projet:hover {
 .timeline-stage-card {
   background: #fafafa;
   padding: 0.85rem 1rem;
-  border-radius: 8px;
-  border: 1.5px dashed #d5d8dc;
+  border-radius: 0;
+  border: 2px solid #000000; /* Bordure pleine au lieu de dashed */
+  box-shadow: 3px 3px 0 #000000;
   font-size: 0.88rem;
   text-align: left;
   max-width: 88%;
@@ -371,23 +370,24 @@ a.badge-projet:hover {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.4rem;
 }
 
 .stage-badge {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  padding: 0.12rem 0.5rem;
-  border-radius: 10px;
-  background-color: var(--ac);
-  color: #ffffff;
+  padding: 0.15rem 0.55rem;
+  border-radius: 0;
+  background-color: var(--ac, #ff4d94);
+  color: #000000;
+  border: 1.5px solid #000000;
 }
 
 .stage-date {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #666;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #000000;
 }
 
 .timeline-stage-card h5 {
@@ -399,7 +399,7 @@ a.badge-projet:hover {
 .stage-company {
   display: block;
   font-size: 0.82rem;
-  color: #666;
+  color: #444;
   margin-bottom: 0.5rem;
 }
 
@@ -407,8 +407,8 @@ a.badge-projet:hover {
   margin: 0.5rem 0;
   padding: 0.4rem;
   background: #ffffff;
-  border-radius: 5px;
-  border: 1px solid #eee;
+  border-radius: 0;
+  border: 1.5px solid #000000;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -416,7 +416,7 @@ a.badge-projet:hover {
 
 .stage-img-wrapper img {
   max-width: 100%;
-  max-height: 55px; /* Logo plus petit dans la carte stage */
+  max-height: 55px;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -465,7 +465,7 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 2px solid var(--fg); c
   }
 
   .timeline-dot {
-    left: 23.5px; /* Centré sur la ligne de 3px située à 22px */
+    left: 23.5px;
     transform: translateX(-50%);
   }
 
@@ -481,7 +481,6 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 2px solid var(--fg); c
     padding-left: 4.4rem !important;
   }
 
-  /* Ligne verticale en pointillés qui descend de la formation vers le stage */
   .timeline-sub::before {
     content: '';
     display: block;
@@ -492,11 +491,9 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 2px solid var(--fg); c
     height: 2rem !important;
     width: 0;
     border-top: none;
-    border-left: 2px dashed var(--ac);
-    opacity: 0.7;
+    border-left: 2px dashed #000000;
   }
 
-  /* Petit trait horizontal en pointillés qui rejoint la carte stage */
   .timeline-stage-card {
     position: relative;
     max-width: 100%;
@@ -509,8 +506,7 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 2px solid var(--fg); c
     left: -0.8rem;
     top: 1.2rem;
     width: 0.8rem;
-    border-top: 2px dashed var(--ac);
-    opacity: 0.7;
+    border-top: 2px dashed #000000;
   }
 }
 
