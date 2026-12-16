@@ -92,7 +92,6 @@ a {
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
   text-decoration-skip-ink: none;
-  /* espace autour du texte (pour le survol), compensé pour ne rien décaler */
   padding: .12em .3em;
   margin: -.12em -.3em;
   -webkit-box-decoration-break: clone;
@@ -142,8 +141,6 @@ main li { margin-bottom: .4em; }
   color: var(--fg);
 }
 
-/* Option : cartes en grille (2 colonnes sur grand écran).
-   À activer en entourant la boucle des projets de <div class="grille"> ... </div> dans index.md */
 .grille {
   display: grid;
   gap: 22px;
@@ -180,7 +177,7 @@ main li { margin-bottom: .4em; }
 
 .badge-projet {
   display: inline-block;
-  margin: 0; /* annule le margin négatif global des balises <a> */
+  margin: 0;
   padding: 2px 10px;
   font-size: 13px;
   font-weight: 700;
@@ -206,7 +203,7 @@ a.badge-projet:hover {
   color: var(--mu);
 }
 
-/* --- Frise chronologique (Style Neobrutalism assorti au thème) --- */
+/* ---------- Frise chronologique (Style Brutalisme calme) ---------- */
 .timeline {
   position: relative;
   max-width: 960px;
@@ -214,15 +211,14 @@ a.badge-projet:hover {
   padding: 1rem 0;
 }
 
-/* Ligne verticale centrale */
 .timeline::before {
   content: '';
   position: absolute;
   left: 50%;
   top: 0;
   bottom: 0;
-  width: 3px;
-  background-color: #000000;
+  width: 2px;
+  background-color: var(--fg);
   transform: translateX(-50%);
 }
 
@@ -235,51 +231,50 @@ a.badge-projet:hover {
   width: 100%;
 }
 
-/* Point central carré/net avec bordure noire */
 .timeline-dot {
   position: absolute;
   left: 50%;
   top: 1.2rem;
   width: 16px;
   height: 16px;
-  border-radius: 0; /* Angle droit assorti au thème */
-  background-color: var(--ac, #ff4d94);
-  border: 2px solid #000000;
-  box-shadow: 2px 2px 0 #000000;
+  border-radius: 0;
+  background-color: var(--ac);
+  border: 2px solid var(--fg);
+  box-shadow: 2px 2px 0 var(--fg);
   transform: translateX(-50%);
   z-index: 2;
 }
 
 .timeline-col {
   width: 50%;
-  box-sizing: border-box;
+  position: relative;
 }
 
-/* Alternance gauche / droite */
-.timeline-row:nth-child(odd) .timeline-main {
-  padding-right: 2.2rem;
-}
-.timeline-row:nth-child(odd) .timeline-sub {
-  padding-left: 2.4rem;
-}
+/* Alternance gauche / droite sur grand écran */
+.timeline-row:nth-child(odd) .timeline-main { padding-right: 2.2rem; }
+.timeline-row:nth-child(odd) .timeline-sub { padding-left: 2.4rem; }
 
-.timeline-row:nth-child(even) {
-  flex-direction: row-reverse;
-}
-.timeline-row:nth-child(even) .timeline-main {
-  padding-left: 2.2rem;
-}
-.timeline-row:nth-child(even) .timeline-sub {
-  padding-right: 2.4rem;
-}
+.timeline-row:nth-child(even) { flex-direction: row-reverse; }
+.timeline-row:nth-child(even) .timeline-main { padding-left: 2.2rem; }
+.timeline-row:nth-child(even) .timeline-sub { padding-right: 2.4rem; }
 
-/* Carte principale (Formation) : bordure noire + ombre dure décalée */
+/* Trait plein reliant l'axe central à la carte formation */
+.timeline-main::before {
+  content: '';
+  position: absolute;
+  top: 1.65rem;
+  width: 2.2rem;
+  border-top: 2px solid var(--fg);
+}
+.timeline-row:nth-child(odd) .timeline-main::before { right: 0; }
+.timeline-row:nth-child(even) .timeline-main::before { left: 0; }
+
+/* Carte Formation */
 .timeline-content {
-  background: #ffffff;
+  background: var(--card);
   padding: 1.25rem;
-  border-radius: 0;
-  border: 2px solid #000000;
-  box-shadow: 4px 4px 0 #000000;
+  border: 2px solid var(--fg);
+  box-shadow: 4px 4px 0 var(--fg);
   text-align: left;
 }
 
@@ -287,29 +282,18 @@ a.badge-projet:hover {
   display: inline-block;
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--ac, #ff4d94);
+  color: var(--ac);
   margin-bottom: 0.3rem;
 }
 
-.timeline-content h3 {
-  margin: 0 0 0.2rem 0;
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.timeline-content h4 {
-  margin: 0 0 0.8rem 0;
-  font-size: 0.95rem;
-  font-weight: normal;
-  color: #444;
-}
+.timeline-content h3 { margin: 0 0 0.2rem 0; font-size: 1.15rem; font-weight: 700; }
+.timeline-content h4 { margin: 0 0 0.8rem 0; font-size: 0.95rem; font-weight: normal; color: var(--mu); }
 
 .timeline-img-wrapper {
   margin: 0.8rem 0;
   padding: 0.6rem;
-  background: #ffffff;
-  border-radius: 0;
-  border: 1.5px solid #000000;
+  background: var(--card);
+  border: 1.5px solid var(--fg);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -322,11 +306,11 @@ a.badge-projet:hover {
   height: auto;
   object-fit: contain;
   display: block;
-  border: none !important;
-  box-shadow: none !important;
+  border: none;
+  box-shadow: none;
 }
 
-/* --- Carte Stage (plus compacte + pointillés noirs) --- */
+/* Bloc Stage + trait en pointillés */
 .timeline-sub {
   position: relative;
   padding-top: 0.4rem;
@@ -340,75 +324,45 @@ a.badge-projet:hover {
   position: absolute;
   top: 1.65rem;
   width: 2.4rem;
-  border-top: 2px dashed #000000;
+  border-top: 2px dashed var(--fg);
 }
-
-.timeline-row:nth-child(odd) .timeline-sub::before {
-  left: 0;
-}
-
-.timeline-row:nth-child(even) .timeline-sub::before {
-  right: 0;
-}
+.timeline-row:nth-child(odd) .timeline-sub::before { left: 0; }
+.timeline-row:nth-child(even) .timeline-sub::before { right: 0; }
 
 .timeline-stage-card {
-  background: #fafafa;
+  position: relative;
+  background: var(--card);
   padding: 0.85rem 1rem;
-  border-radius: 0;
-  border: 2px solid #000000; /* Bordure pleine au lieu de dashed */
-  box-shadow: 3px 3px 0 #000000;
+  border: 2px solid var(--fg);
+  box-shadow: 3px 3px 0 var(--fg);
   font-size: 0.88rem;
   text-align: left;
   max-width: 88%;
 }
 
-.timeline-row:nth-child(even) .timeline-stage-card {
-  margin-left: auto;
-}
+.timeline-row:nth-child(even) .timeline-stage-card { margin-left: auto; }
 
-.stage-header {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.4rem;
-}
+.stage-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
 
 .stage-badge {
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
   padding: 0.15rem 0.55rem;
-  border-radius: 0;
-  background-color: var(--ac, #ff4d94);
-  color: #000000;
-  border: 1.5px solid #000000;
+  background-color: var(--ac);
+  color: var(--fg);
+  border: 1.5px solid var(--fg);
 }
 
-.stage-date {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #000000;
-}
-
-.timeline-stage-card h5 {
-  margin: 0 0 0.15rem 0;
-  font-size: 0.98rem;
-  font-weight: 700;
-}
-
-.stage-company {
-  display: block;
-  font-size: 0.82rem;
-  color: #444;
-  margin-bottom: 0.5rem;
-}
+.stage-date { font-size: 0.8rem; font-weight: 700; color: var(--fg); }
+.timeline-stage-card h5 { margin: 0 0 0.15rem 0; font-size: 0.98rem; font-weight: 700; }
+.stage-company { display: block; font-size: 0.82rem; color: var(--mu); margin-bottom: 0.5rem; }
 
 .stage-img-wrapper {
   margin: 0.5rem 0;
   padding: 0.4rem;
-  background: #ffffff;
-  border-radius: 0;
-  border: 1.5px solid #000000;
+  background: var(--card);
+  border: 1.5px solid var(--fg);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -421,15 +375,11 @@ a.badge-projet:hover {
   height: auto;
   object-fit: contain;
   display: block;
-  border: none !important;
-  box-shadow: none !important;
+  border: none;
+  box-shadow: none;
 }
 
-.timeline-stage-card p {
-  margin: 0.4rem 0 0 0;
-  font-size: 0.84rem;
-  line-height: 1.4;
-}
+.timeline-stage-card p { margin: 0.4rem 0 0 0; font-size: 0.84rem; line-height: 1.4; }
 
 /* ---------- Contenu des fiches projet ---------- */
 img, video, iframe { max-width: 100%; height: auto; }
@@ -442,72 +392,85 @@ main th, main td { text-align: left; padding: 8px 12px; border: 1px solid var(--
 /* ---------- Pied de page ---------- */
 footer { margin-top: 72px; padding-top: 16px; border-top: 2px solid var(--fg); color: var(--mu); }
 
-/* ---------- Petits écrans ---------- */
-@media (max-width: 560px) {
-  .topbar-inner { padding-top: 10px; padding-bottom: 10px; gap: 4px 18px; }
-  .topbar a { font-size: 14px; }
-  .topbar .brand { flex-basis: 100%; }
-  h2 { margin-top: 44px; }
-  .projet-card { padding: 16px 18px; }
-  
+/* ---------- Tablettes et mobiles (Frise chronologique) ---------- */
+@media (max-width: 820px) {
   .timeline {
-    padding-left: 10px;
+    padding: 0.5rem 0.25rem 0.5rem 0.75rem;
   }
 
+  /* Axe vertical placé à 12px du bord gauche */
   .timeline::before {
-    left: 22px;
+    left: 12px;
     transform: none;
   }
 
   .timeline-row,
   .timeline-row:nth-child(even) {
     flex-direction: column;
+    margin-bottom: 2.2rem;
   }
 
+  /* Carré rose centré sur l'axe vertical (12px + 1px) */
   .timeline-dot {
-    left: 23.5px;
+    left: 1px;
+    top: 1.2rem;
     transform: translateX(-50%);
   }
 
+  /* Cartes décalées à 38px */
   .timeline-col {
     width: 100%;
-    padding-left: 3.2rem !important;
-    padding-right: 0.5rem !important;
+    padding-left: 38px !important;
+    padding-right: 0 !important;
   }
 
+  /* Trait plein reliant l'axe vertical (12px) à la carte formation (38px) */
+  .timeline-row:nth-child(odd) .timeline-main::before,
+  .timeline-row:nth-child(even) .timeline-main::before {
+    left: 12px;
+    right: auto;
+    width: 26px;
+  }
+
+  /* Carte stage décalée à 58px */
   .timeline-sub {
     position: relative;
     margin-top: 0.8rem;
-    padding-left: 4.4rem !important;
+    padding-top: 0 !important;
+    padding-left: 58px !important;
   }
 
+  /* Angle droit en pointillés qui part du bas de la carte formation (44px) et s'arrête net sur la carte stage (58px) */
   .timeline-sub::before {
     content: '';
-    display: block;
     position: absolute;
-    left: 3.6rem;
-    top: -0.8rem;
-    bottom: auto !important;
+    left: 44px !important;
+    right: auto !important;
+    top: -0.8rem !important;
+    width: 14px !important;
     height: 2rem !important;
-    width: 0;
-    border-top: none;
-    border-left: 2px dashed #000000;
+    border-top: none !important;
+    border-left: 2px dashed var(--fg) !important;
+    border-bottom: 2px dashed var(--fg) !important;
   }
 
   .timeline-stage-card {
-    position: relative;
     max-width: 100%;
     margin-left: 0 !important;
   }
 
-  .timeline-stage-card::before {
-    content: '';
-    position: absolute;
-    left: -0.8rem;
-    top: 1.2rem;
-    width: 0.8rem;
-    border-top: 2px dashed #000000;
+  .timeline-img-wrapper img {
+    max-height: 75px;
   }
+}
+
+/* ---------- Petits écrans (Navigation & titres) ---------- */
+@media (max-width: 560px) {
+  .topbar-inner { padding-top: 10px; padding-bottom: 10px; gap: 4px 18px; }
+  .topbar a { font-size: 14px; }
+  .topbar .brand { flex-basis: 100%; }
+  h2 { margin-top: 44px; }
+  .projet-card { padding: 16px 18px; }
 }
 
 /* ---------- Animations ---------- */
